@@ -1,0 +1,6 @@
+{
+  "name": "LifeFlow AI",
+  "description": "AI-powered productivity agent for smart task management, priority analysis, intelligent daily scheduling, adaptive rescheduling, and productivity insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

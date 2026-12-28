@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and scheduling preferences owned strictly by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "userRole": {
+          "type": "string",
+          "enum": ["Student", "Employee", "Business Owner", "Freelancer", "Homemaker", "Other"],
+          "description": "Primary persona used to tailor AI advice."
+        },
+        "defaultStartTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "Default workday start time in HH:mm 24h format."
+        },
+        "defaultEndTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "Default workday end time in HH:mm 24h format."
+        },
+        "breakMinutes": {
+          "type": "number",
+          "description": "Preferred buffer/break minutes between scheduled blocks (0 to 60)."
+        },
+        "demoSeeded": {
+          "type": "boolean",
+          "description": "Tracks whether the user intentionally loaded optional demo tasks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["ownerId", "displayName", "userRole", "defaultStartTime", "defaultEndTime", "breakMinutes", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A personal or professional task with deadline, priority, duration, and optional AI priority insight.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Concise task title."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional task details and context."
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["personal", "professional"],
+          "description": "Whether the task is personal or professional."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Work", "Study", "Project", "Health", "Finance", "Home", "Errands", "Personal"],
+          "description": "Task category label."
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+          "description": "Local deadline formatted as YYYY-MM-DDTHH:mm."
+        },
+        "estimatedMinutes": {
+          "type": "number",
+          "description": "Estimated duration in minutes (5 to 720)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Task priority level."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed"],
+          "description": "Current completion status."
+        },
+        "aiReason": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "AI explanation for recommended priority."
+        },
+        "aiQuadrant": {
+          "type": "string",
+          "enum": ["", "Do First", "Schedule", "Delegate", "Later"],
+          "description": "Optional Eisenhower quadrant label from AI."
+        },
+        "aiPriorityRank": {
+          "type": "number",
+          "description": "Optional numeric priority rank assigned by AI (0 means unranked)."
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO timestamp when task was marked completed, or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["ownerId", "title", "description", "scope", "category", "deadline", "estimatedMinutes", "priority", "status", "aiReason", "aiQuadrant", "aiPriorityRank", "completedAt", "createdAt", "updatedAt"]
+    },
+    "DailySchedule": {
+      "title": "DailySchedule",
+      "description": "An AI-generated or user-edited non-overlapping daily schedule stored per date key.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "reasoning": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "missedTaskTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "blocks": {
+          "type": "array",
+          "description": "Bounded list of up to 30 schedule block maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "dateKey", "startTime", "endTime", "summary", "reasoning", "missedTaskTitle", "blocks", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation history entry for the LifeFlow AI assistant.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "traceSummary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "role", "content", "traceSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user profile and scheduling preferences."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "Task" },
+      "description": "User's personal and professional tasks."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "DailySchedule" },
+      "description": "Daily schedules keyed by dateKey (e.g., 2026-12-28)."
+    },
+    "/users/{userId}/chats/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Persisted AI assistant conversation messages."
+    }
+  }
+}
